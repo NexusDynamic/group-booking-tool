@@ -65,7 +65,7 @@
 				{copied === 'public' ? 'Copied' : 'Copy'}
 			</button>
 		</div>
-		<form method="post" action="?/rotatePublic" use:enhance class="mt-3">
+		<form method="post" action="?/rotatePublic" {@attach enhance()} class="mt-3">
 			<button
 				type="submit"
 				class="text-xs text-amber-700 hover:text-amber-900 dark:text-amber-400 dark:hover:text-amber-300"
@@ -94,7 +94,7 @@
 				{copied === 'researcher' ? 'Copied' : 'Copy'}
 			</button>
 		</div>
-		<form method="post" action="?/rotateResearcher" use:enhance class="mt-3">
+		<form method="post" action="?/rotateResearcher" {@attach enhance()} class="mt-3">
 			<button
 				type="submit"
 				class="text-xs text-amber-700 hover:text-amber-900 dark:text-amber-400 dark:hover:text-amber-300"

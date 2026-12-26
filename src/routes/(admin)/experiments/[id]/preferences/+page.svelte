@@ -91,7 +91,7 @@
 						No matching sessions available in the window. You can still decline.
 					</p>
 				{:else}
-					<form method="post" action="?/assign" use:enhance class="mt-4 space-y-2">
+					<form method="post" action="?/assign" {@attach enhance()} class="mt-4 space-y-2">
 						<input type="hidden" name="preferenceId" value={p.id} />
 						<p class="text-xs font-medium text-gray-600 uppercase dark:text-gray-400">
 							Matching sessions
@@ -115,7 +115,7 @@
 						</div>
 					</form>
 				{/if}
-				<form method="post" action="?/decline" use:enhance class="mt-3">
+				<form method="post" action="?/decline" {@attach enhance()} class="mt-3">
 					<input type="hidden" name="preferenceId" value={p.id} />
 					<button type="submit" class={btnSecondarySm}>Decline</button>
 				</form>

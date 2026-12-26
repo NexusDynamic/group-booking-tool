@@ -2,7 +2,7 @@
 	import Alert from '#lib/components/Alert.svelte';
 	import { btnDanger } from '#lib/styles.js';
 	/* eslint svelte/no-navigation-without-resolve: "off" */
-	import { enhance } from '$app/forms';
+	import { enhanceWithConfirm } from '#lib/confirm.js';
 	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
 	import type { ActionData, PageData } from './$types';
@@ -185,10 +185,7 @@
 			<form
 				method="post"
 				action="?/cancel"
-				use:enhance
-				onsubmit={(e) => {
-					if (!confirm('Cancel your booking?')) e.preventDefault();
-				}}
+				{@attach enhanceWithConfirm('Cancel your booking?')}
 				class="mt-3"
 			>
 				<button type="submit" class={btnDanger}>Cancel booking</button>

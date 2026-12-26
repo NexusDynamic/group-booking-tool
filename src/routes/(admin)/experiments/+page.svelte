@@ -26,7 +26,12 @@
 		class="mt-6 rounded-lg border border-gray-200 bg-white p-6 dark:border-gray-700 dark:bg-gray-900"
 	>
 		<h2 class="text-lg font-medium">New experiment</h2>
-		<form method="post" action="?/create" use:enhance class="mt-4 grid gap-4 sm:grid-cols-2">
+		<form
+			method="post"
+			action="?/create"
+			{@attach enhance()}
+			class="mt-4 grid gap-4 sm:grid-cols-2"
+		>
 			<FormField label="Name" error={form?.errors?.name} class="sm:col-span-2">
 				<input name="name" required value={form?.values?.name ?? ''} class={inputClass} />
 			</FormField>

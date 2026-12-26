@@ -90,7 +90,7 @@
 	/>
 	<span class="text-sm text-gray-700 dark:text-gray-300">
 		I have read and acknowledge the
-		<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- may be an external URL -->
+		<!-- eslint-disable svelte/no-navigation-without-resolve -- may be an external URL -->
 		<a
 			href={privacyHref}
 			target="_blank"
@@ -99,6 +99,7 @@
 		>
 			privacy notice
 		</a>.
+		<!-- eslint-enable svelte/no-navigation-without-resolve -->
 	</span>
 </label>
 {#if errors?.consent}

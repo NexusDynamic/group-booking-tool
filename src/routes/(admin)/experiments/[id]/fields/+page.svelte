@@ -47,7 +47,7 @@
 	<Alert variant="error">{form.errors._}</Alert>
 {/if}
 
-<form method="post" action="?/save" use:enhance class="mt-6 space-y-4">
+<form method="post" action="?/save" {@attach enhance()} class="mt-6 space-y-4">
 	{#each fields as field, i (i)}
 		<Card class="grid grid-cols-12 gap-3 p-4">
 			<label class="col-span-3">

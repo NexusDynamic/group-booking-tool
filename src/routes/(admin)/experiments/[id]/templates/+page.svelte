@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
+	import { enhanceWithConfirm } from '#lib/confirm.js';
 	import type { ActionData, PageData } from './$types';
 	import ExperimentNav from '#lib/components/ExperimentNav.svelte';
 	import Alert from '#lib/components/Alert.svelte';
@@ -72,7 +73,7 @@
 					</p>
 				</div>
 				<div class="flex flex-shrink-0 flex-wrap justify-end gap-2">
-					<form method="post" action="?/generate" use:enhance>
+					<form method="post" action="?/generate" {@attach enhance()}>
 						<input type="hidden" name="id" value={t.id} />
 						<button
 							class="rounded-md bg-gray-900 px-3 py-1.5 text-sm font-medium text-white hover:bg-gray-800 dark:bg-white dark:text-gray-900 dark:hover:bg-gray-100"
@@ -83,15 +84,9 @@
 					<form
 						method="post"
 						action="?/regenerate"
-						use:enhance
-						onsubmit={(e) => {
-							if (
-								!confirm(
-									'Regenerate future sessions? Zero-booking future sessions will be deleted and re-created.'
-								)
-							)
-								e.preventDefault();
-						}}
+						{@attach enhanceWithConfirm(
+							'Regenerate future sessions? Zero-booking future sessions will be deleted and re-created.'
+						)}
 					>
 						<input type="hidden" name="id" value={t.id} />
 						<button class={btnSecondarySm}>Regenerate</button>
@@ -99,11 +94,7 @@
 					<form
 						method="post"
 						action="?/delete"
-						use:enhance
-						onsubmit={(e) => {
-							if (!confirm('Delete this template? Existing sessions will remain.'))
-								e.preventDefault();
-						}}
+						{@attach enhanceWithConfirm('Delete this template? Existing sessions will remain.')}
 					>
 						<input type="hidden" name="id" value={t.id} />
 						<button
@@ -121,7 +112,7 @@
 </section>
 
 <h2 class="mt-10 text-lg font-semibold">New template</h2>
-<form method="post" action="?/create" use:enhance class="mt-4 grid gap-4 sm:grid-cols-2">
+<form method="post" action="?/create" {@attach enhance()} class="mt-4 grid gap-4 sm:grid-cols-2">
 	<FormField label="Label" error={form?.errors?.label} class="sm:col-span-2">
 		<input
 			name="label"

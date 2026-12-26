@@ -16,7 +16,7 @@
 			Everyone who has ever booked a session, with attendance tallies across all experiments.
 		</p>
 	</div>
-	<form method="post" action="?/runJob" use:enhance>
+	<form method="post" action="?/runJob" {@attach enhance()}>
 		<button
 			type="submit"
 			class="rounded-md border border-gray-300 px-3 py-1.5 text-sm hover:bg-gray-50 dark:border-gray-600 dark:hover:bg-gray-800"
@@ -99,7 +99,7 @@
 						</td>
 						<td class="px-4 py-2">
 							{#if !p.anonymisedAt}
-								<form method="post" action="?/anonymise" use:enhance>
+								<form method="post" action="?/anonymise" {@attach enhance()}>
 									<input type="hidden" name="participantId" value={p.id} />
 									<button
 										type="submit"

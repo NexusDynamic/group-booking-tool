@@ -26,7 +26,7 @@
 		<Alert variant="error">{form.error}</Alert>
 	{/if}
 
-	<form method="post" action="?/submit" use:enhance class="mt-6 space-y-4">
+	<form method="post" action="?/submit" {@attach enhance()} class="mt-6 space-y-4">
 		<ParticipantFields
 			requiredFields={data.requiredFields}
 			values={form?.values}

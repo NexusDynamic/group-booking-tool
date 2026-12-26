@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
+	import { enhanceWithConfirm } from '#lib/confirm.js';
 	import type { ActionData, PageData } from './$types';
 	import ExperimentNav from '#lib/components/ExperimentNav.svelte';
 	import Alert from '#lib/components/Alert.svelte';
@@ -24,7 +25,7 @@
 	</div>
 	<div class="flex items-center gap-2">
 		{#if exp.isPublished}
-			<form method="post" action="?/unpublish" use:enhance>
+			<form method="post" action="?/unpublish" {@attach enhance()}>
 				<button
 					class="rounded-md border border-gray-300 px-3 py-1.5 text-sm hover:bg-gray-50 dark:border-gray-600 dark:hover:bg-gray-800"
 				>
@@ -32,7 +33,7 @@
 				</button>
 			</form>
 		{:else}
-			<form method="post" action="?/publish" use:enhance>
+			<form method="post" action="?/publish" {@attach enhance()}>
 				<button
 					class="rounded-md bg-green-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-green-700"
 				>
@@ -52,9 +53,11 @@
 <form
 	method="post"
 	action="?/update"
-	use:enhance={() =>
-		async ({ update }) =>
-			update({ reset: false })}
+	{@attach enhance(
+		() =>
+			async ({ update }) =>
+				update({ reset: false })
+	)}
 	class="mt-6 grid gap-4 sm:grid-cols-2"
 >
 	<FormField label="Name" class="sm:col-span-2">
@@ -174,10 +177,14 @@
 			{#if form?.values?.endDate ?? (exp.endDate ? new Date(exp.endDate)
 							.toISOString()
 							.slice(0, 10) : '')}
-				{@const endVal = form?.values?.endDate ?? new Date(exp.endDate!).toISOString().slice(0, 10)}
-				{@const deletionDate = new Date(
-					new Date(endVal).getTime() +
-						(exp.dataRetentionDays ?? data.defaultRetentionDays) * 86_400_000
+				{const endVal = $derived(
+					form?.values?.endDate ?? new Date(exp.endDate!).toISOString().slice(0, 10)
+				)}
+				{const deletionDate = $derived(
+					new Date(
+						new Date(endVal).getTime() +
+							(exp.dataRetentionDays ?? data.defaultRetentionDays) * 86_400_000
+					)
 				)}
 				Deletion on or after: <strong>{deletionDate.toISOString().slice(0, 10)}</strong>.
 			{/if}
@@ -241,10 +248,7 @@
 	<form
 		method="post"
 		action="?/delete"
-		use:enhance
-		onsubmit={(e) => {
-			if (!confirm('Delete this experiment? This cannot be undone.')) e.preventDefault();
-		}}
+		{@attach enhanceWithConfirm('Delete this experiment? This cannot be undone.')}
 		class="mt-3"
 	>
 		<button type="submit" class={btnDanger}>Delete experiment</button>

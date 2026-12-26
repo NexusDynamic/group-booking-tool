@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
+	import { enhanceWithConfirm } from '#lib/confirm.js';
 	import { page } from '$app/state';
 	import type { ActionData, PageData } from './$types';
 	import ExperimentNav from '#lib/components/ExperimentNav.svelte';
@@ -112,7 +113,7 @@
 							<td class="px-4 py-3">{b.status}</td>
 							<td class="px-4 py-3 text-right">
 								{#if b.status === 'confirmed'}
-									<form method="post" action="?/markAttended" use:enhance class="inline">
+									<form method="post" action="?/markAttended" {@attach enhance()} class="inline">
 										<input type="hidden" name="bookingId" value={b.id} />
 										<button
 											class="text-xs text-green-700 hover:text-green-900 dark:text-green-400 dark:hover:text-green-300"
@@ -120,7 +121,7 @@
 											Mark attended
 										</button>
 									</form>
-									<form method="post" action="?/markNoShow" use:enhance class="ml-2 inline">
+									<form method="post" action="?/markNoShow" {@attach enhance()} class="ml-2 inline">
 										<input type="hidden" name="bookingId" value={b.id} />
 										<button
 											class="text-xs text-amber-700 hover:text-amber-900 dark:text-amber-400 dark:hover:text-amber-300"
@@ -131,12 +132,10 @@
 									<form
 										method="post"
 										action="?/cancelBooking"
-										use:enhance
+										{@attach enhanceWithConfirm(
+											'Cancel this booking? The seat will be freed for others.'
+										)}
 										class="ml-2 inline"
-										onsubmit={(e) => {
-											if (!confirm('Cancel this booking? The seat will be freed for others.'))
-												e.preventDefault();
-										}}
 									>
 										<input type="hidden" name="bookingId" value={b.id} />
 										<button
@@ -146,7 +145,12 @@
 										</button>
 									</form>
 								{:else if b.status === 'attended' || b.status === 'no_show'}
-									<form method="post" action="?/unmarkAttendance" use:enhance class="inline">
+									<form
+										method="post"
+										action="?/unmarkAttendance"
+										{@attach enhance()}
+										class="inline"
+									>
 										<input type="hidden" name="bookingId" value={b.id} />
 										<button
 											class="text-xs text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-200"
@@ -169,9 +173,11 @@
 	<form
 		method="post"
 		action="?/update"
-		use:enhance={() =>
-			async ({ update }) =>
-				update({ reset: false })}
+		{@attach enhance(
+			() =>
+				async ({ update }) =>
+					update({ reset: false })
+		)}
 		class="mt-4 grid gap-4 sm:grid-cols-2"
 	>
 		<FormField label="Start time" error={form?.errors?.startsAtLocal}>
@@ -236,7 +242,7 @@
 	<h3 class="text-sm font-semibold text-red-800 dark:text-red-300">Danger zone</h3>
 	<div class="mt-3 flex flex-wrap gap-2">
 		{#if session.status !== 'cancelled'}
-			<form method="post" action="?/cancel" use:enhance>
+			<form method="post" action="?/cancel" {@attach enhance()}>
 				<button
 					type="submit"
 					class="rounded-md border border-amber-300 bg-white px-3 py-1.5 text-sm text-amber-700 hover:bg-amber-100 dark:border-amber-700 dark:bg-gray-800 dark:text-amber-400 dark:hover:bg-amber-900/30"
@@ -248,10 +254,7 @@
 		<form
 			method="post"
 			action="?/delete"
-			use:enhance
-			onsubmit={(e) => {
-				if (!confirm('Delete this session? This cannot be undone.')) e.preventDefault();
-			}}
+			{@attach enhanceWithConfirm('Delete this session? This cannot be undone.')}
 		>
 			<button type="submit" class={btnDanger}>Delete session</button>
 		</form>

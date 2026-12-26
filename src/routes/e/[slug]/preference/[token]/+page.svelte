@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { btnDanger } from '#lib/styles.js';
-	import { enhance } from '$app/forms';
+	import { enhanceWithConfirm } from '#lib/confirm.js';
 	import { page } from '$app/state';
 	import type { ActionData, PageData } from './$types';
 
@@ -71,10 +71,7 @@
 			<form
 				method="post"
 				action="?/withdraw"
-				use:enhance
-				onsubmit={(e) => {
-					if (!confirm('Withdraw your availability?')) e.preventDefault();
-				}}
+				{@attach enhanceWithConfirm('Withdraw your availability?')}
 				class="mt-3"
 			>
 				<button type="submit" class={btnDanger}>Withdraw</button>

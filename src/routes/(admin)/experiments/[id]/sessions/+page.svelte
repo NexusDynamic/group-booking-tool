@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
+	import { enhanceWithConfirm } from '#lib/confirm.js';
 	import type { ActionData, PageData } from './$types';
 	import ExperimentNav from '#lib/components/ExperimentNav.svelte';
 	import Alert from '#lib/components/Alert.svelte';
@@ -83,7 +84,7 @@
 
 {#if showNewForm}
 	<Card class="mt-6 p-4">
-		<form method="post" action="?/create" use:enhance class="grid gap-4 sm:grid-cols-2">
+		<form method="post" action="?/create" {@attach enhance()} class="grid gap-4 sm:grid-cols-2">
 			<FormField label="Start time" error={form?.errors?.startsAtLocal}>
 				<input
 					type="datetime-local"
@@ -156,7 +157,7 @@
 		</thead>
 		<tbody>
 			{#each sessions as s (s.id)}
-				{@const label = statusLabel(s)}
+				{const label = $derived(statusLabel(s))}
 				<tr class="border-t border-gray-100 dark:border-gray-800">
 					<td class="px-4 py-3">
 						<a
@@ -180,7 +181,7 @@
 					</td>
 					<td class="px-4 py-3 text-right">
 						{#if s.status !== 'cancelled'}
-							<form method="post" action="?/cancel" use:enhance class="inline">
+							<form method="post" action="?/cancel" {@attach enhance()} class="inline">
 								<input type="hidden" name="id" value={s.id} />
 								<button
 									class="text-xs text-amber-700 hover:text-amber-900 dark:text-amber-400 dark:hover:text-amber-300"
@@ -193,11 +194,8 @@
 							<form
 								method="post"
 								action="?/delete"
-								use:enhance
+								{@attach enhanceWithConfirm('Delete this session?')}
 								class="ml-2 inline"
-								onsubmit={(e) => {
-									if (!confirm('Delete this session?')) e.preventDefault();
-								}}
 							>
 								<input type="hidden" name="id" value={s.id} />
 								<button

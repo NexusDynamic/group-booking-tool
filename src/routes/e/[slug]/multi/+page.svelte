@@ -30,7 +30,7 @@
 			No upcoming sessions are available right now.
 		</p>
 	{:else}
-		<form method="post" action="?/submit" use:enhance class="mt-6 space-y-6">
+		<form method="post" action="?/submit" {@attach enhance()} class="mt-6 space-y-6">
 			<fieldset>
 				<legend class="text-sm font-medium text-gray-700 dark:text-gray-300">
 					Candidate sessions

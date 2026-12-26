@@ -1,3 +1,4 @@
+import './eslint.typescript-6.js'; // must stay first
 import prettier from 'eslint-config-prettier';
 import path from 'node:path';
 import { includeIgnoreFile } from '@eslint/compat';

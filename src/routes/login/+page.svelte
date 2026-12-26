@@ -21,7 +21,7 @@
 		class="w-full max-w-sm rounded-lg border border-gray-200 bg-white p-8 shadow-sm dark:border-gray-700 dark:bg-gray-900"
 	>
 		<h1 class="mb-6 text-2xl font-semibold dark:text-white">Researcher sign-in</h1>
-		<form method="post" use:enhance class="space-y-4">
+		<form method="post" {@attach enhance()} class="space-y-4">
 			<label class="block">
 				<span class="text-sm font-medium text-gray-700 dark:text-gray-300">Email</span>
 				<input

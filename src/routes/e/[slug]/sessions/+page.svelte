@@ -36,7 +36,7 @@
 			No upcoming sessions available. Please check back later.
 		</p>
 	{:else}
-		<form method="post" action="?/book" use:enhance class="mt-6 space-y-6">
+		<form method="post" action="?/book" {@attach enhance()} class="mt-6 space-y-6">
 			<fieldset>
 				<legend class="text-sm font-medium text-gray-700 dark:text-gray-300">
 					Available sessions

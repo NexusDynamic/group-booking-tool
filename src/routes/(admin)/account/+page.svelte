@@ -39,7 +39,7 @@
 		<Alert variant="error" class="mt-3">{form.errors._}</Alert>
 	{/if}
 
-	<form method="post" action="?/changePassword" use:enhance class="mt-4 space-y-4">
+	<form method="post" action="?/changePassword" {@attach enhance()} class="mt-4 space-y-4">
 		<FormField label="Current password" error={form?.errors?.currentPassword}>
 			<input
 				type="password"
@@ -89,7 +89,7 @@
 			</Alert>
 		{/if}
 
-		<form method="post" action="?/testWebhook" use:enhance class="mt-4">
+		<form method="post" action="?/testWebhook" {@attach enhance()} class="mt-4">
 			<button type="submit" class={btnPrimary}>Send test webhook</button>
 		</form>
 	</section>

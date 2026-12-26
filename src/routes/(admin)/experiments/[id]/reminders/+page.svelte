@@ -62,7 +62,7 @@
 					min event
 				</div>
 			</div>
-			<form method="post" action="?/delete" use:enhance>
+			<form method="post" action="?/delete" {@attach enhance()}>
 				<input type="hidden" name="id" value={r.id} />
 				<button
 					class="text-sm text-red-600 hover:text-red-800 dark:text-red-400 dark:hover:text-red-300"
@@ -77,7 +77,7 @@
 </section>
 
 <h2 class="mt-10 text-lg font-semibold">New rule</h2>
-<form method="post" action="?/create" use:enhance class="mt-4 grid gap-4 sm:grid-cols-2">
+<form method="post" action="?/create" {@attach enhance()} class="mt-4 grid gap-4 sm:grid-cols-2">
 	<FormField label="Label" error={form?.errors?.label} class="sm:col-span-2">
 		<input
 			name="label"
