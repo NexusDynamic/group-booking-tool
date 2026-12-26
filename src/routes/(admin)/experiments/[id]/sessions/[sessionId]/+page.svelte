@@ -46,8 +46,10 @@
 			session.status === 'cancelled'
 				? 'bg-gray-200 text-gray-700 dark:bg-gray-700 dark:text-gray-300'
 				: 'bg-green-100 text-green-800 dark:bg-green-900/40 dark:text-green-300'
-		}`}>{session.status}</span
+		}`}
 	>
+		{session.status}
+	</span>
 	{#if session.sourceTemplateId}
 		<span class="ml-1 text-xs text-gray-500 dark:text-gray-400">(from template)</span>
 	{/if}
@@ -75,9 +77,9 @@
 				value={sessionCalendarUrl}
 				class="{inputClass} flex-1 bg-gray-50 font-mono text-xs"
 			/>
-			<button type="button" onclick={() => copy()} class={btnSecondary}
-				>{copied ? 'Copied' : 'Copy'}</button
-			>
+			<button type="button" onclick={() => copy()} class={btnSecondary}>
+				{copied ? 'Copied' : 'Copy'}
+			</button>
 		</div>
 	</Card>
 </section>
@@ -114,15 +116,17 @@
 										<input type="hidden" name="bookingId" value={b.id} />
 										<button
 											class="text-xs text-green-700 hover:text-green-900 dark:text-green-400 dark:hover:text-green-300"
-											>Mark attended</button
 										>
+											Mark attended
+										</button>
 									</form>
 									<form method="post" action="?/markNoShow" use:enhance class="ml-2 inline">
 										<input type="hidden" name="bookingId" value={b.id} />
 										<button
 											class="text-xs text-amber-700 hover:text-amber-900 dark:text-amber-400 dark:hover:text-amber-300"
-											>No-show</button
 										>
+											No-show
+										</button>
 									</form>
 									<form
 										method="post"
@@ -137,16 +141,18 @@
 										<input type="hidden" name="bookingId" value={b.id} />
 										<button
 											class="text-xs text-red-700 hover:text-red-900 dark:text-red-400 dark:hover:text-red-300"
-											>Cancel booking</button
 										>
+											Cancel booking
+										</button>
 									</form>
 								{:else if b.status === 'attended' || b.status === 'no_show'}
 									<form method="post" action="?/unmarkAttendance" use:enhance class="inline">
 										<input type="hidden" name="bookingId" value={b.id} />
 										<button
 											class="text-xs text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-200"
-											>Undo</button
 										>
+											Undo
+										</button>
 									</form>
 								{/if}
 							</td>
@@ -234,8 +240,9 @@
 				<button
 					type="submit"
 					class="rounded-md border border-amber-300 bg-white px-3 py-1.5 text-sm text-amber-700 hover:bg-amber-100 dark:border-amber-700 dark:bg-gray-800 dark:text-amber-400 dark:hover:bg-amber-900/30"
-					>Cancel session</button
 				>
+					Cancel session
+				</button>
 			</form>
 		{/if}
 		<form

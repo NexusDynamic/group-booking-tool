@@ -105,8 +105,9 @@
 					type="button"
 					onclick={() => copyUrl('calendar', httpsIcsUrl)}
 					class="rounded-md border border-blue-300 bg-white px-3 py-2 text-sm text-blue-700 hover:bg-blue-100 dark:border-blue-700 dark:bg-gray-800 dark:text-blue-300 dark:hover:bg-gray-700"
-					>{copied === 'calendar' ? 'Copied' : 'Copy'}</button
 				>
+					{copied === 'calendar' ? 'Copied' : 'Copy'}
+				</button>
 			</div>
 			<h4 class="mt-4 font-medium text-blue-900 dark:text-blue-200">Download</h4>
 			<p class="mt-1 mb-2 text-sm text-blue-800 italic dark:text-blue-300">
@@ -140,8 +141,9 @@
 					type="button"
 					onclick={() => copyUrl('manage', manageUrl)}
 					class="rounded-md border border-amber-300 bg-white px-3 py-2 text-sm hover:bg-amber-100 dark:border-amber-700 dark:bg-gray-800 dark:text-gray-200 dark:hover:bg-gray-700"
-					>{copied === 'manage' ? 'Copied' : 'Copy'}</button
 				>
+					{copied === 'manage' ? 'Copied' : 'Copy'}
+				</button>
 			</div>
 		</section>
 	{:else if data.booking.status === 'cancelled'}

@@ -66,8 +66,9 @@
 				<input type="hidden" name="id" value={r.id} />
 				<button
 					class="text-sm text-red-600 hover:text-red-800 dark:text-red-400 dark:hover:text-red-300"
-					>Delete</button
 				>
+					Delete
+				</button>
 			</form>
 		</Card>
 	{:else}

@@ -53,22 +53,25 @@
 		<a
 			href={resolve('experiments')}
 			class="text-xs font-medium text-gray-500 uppercase hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-100"
-			>Quick links →</a
 		>
+			Quick links →
+		</a>
 		<ul class="mt-2 space-y-1 text-sm">
 			<li>
 				<a
 					href={resolve('experiments')}
 					class="text-gray-700 hover:text-gray-900 dark:text-gray-300 dark:hover:text-gray-100"
-					>Experiments</a
 				>
+					Experiments
+				</a>
 			</li>
 			<li>
 				<a
 					href={resolve('participants')}
 					class="text-gray-700 hover:text-gray-900 dark:text-gray-300 dark:hover:text-gray-100"
-					>Participants</a
 				>
+					Participants
+				</a>
 			</li>
 		</ul>
 	</div>
@@ -110,8 +113,9 @@
 								<a
 									href={resolve(`experiments/${u.experimentId}/sessions/${u.id}`)}
 									class="font-medium text-gray-900 hover:underline dark:text-gray-100"
-									>{u.experimentName}</a
 								>
+									{u.experimentName}
+								</a>
 							</td>
 							<td class="px-4 py-2 text-gray-700 dark:text-gray-300">{u.startsAtLabel}</td>
 							<td class="px-4 py-2 text-gray-700 dark:text-gray-300">

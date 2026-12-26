@@ -55,8 +55,10 @@
 		</form>
 		<p class="mt-4 text-xs text-gray-500 dark:text-gray-400">
 			No self-service signup. Admin is created via <code
-				class="rounded bg-gray-100 px-1 dark:bg-gray-800">pnpm seed:admin</code
-			>.
+				class="rounded bg-gray-100 px-1 dark:bg-gray-800"
+			>
+				pnpm seed:admin
+			</code>.
 		</p>
 	</div>
 	<Footer fixed showPrivacyLink={false} />

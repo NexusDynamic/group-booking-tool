@@ -39,10 +39,9 @@
 
 {#each requiredFields as f (f.key)}
 	<label class="block">
-		<span class="text-sm text-gray-700 dark:text-gray-300"
-			>{f.label}{#if f.required}<span class="ml-0.5 text-red-600 dark:text-red-400">*</span
-				>{/if}</span
-		>
+		<span class="text-sm text-gray-700 dark:text-gray-300">
+			{f.label}{#if f.required}<span class="ml-0.5 text-red-600 dark:text-red-400">*</span>{/if}
+		</span>
 		{#if f.type === 'checkbox'}
 			<input
 				type="checkbox"
@@ -96,8 +95,10 @@
 			href={privacyHref}
 			target="_blank"
 			rel="noopener noreferrer"
-			class="underline hover:text-gray-900 dark:hover:text-gray-100">privacy notice</a
-		>.
+			class="underline hover:text-gray-900 dark:hover:text-gray-100"
+		>
+			privacy notice
+		</a>.
 	</span>
 </label>
 {#if errors?.consent}

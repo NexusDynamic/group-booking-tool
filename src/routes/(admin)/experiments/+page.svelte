@@ -118,9 +118,9 @@
 					checked={form?.values?.excludePriorAttendees !== 'off'}
 					class="h-4 w-4"
 				/>
-				<span class="text-sm text-gray-700 dark:text-gray-300"
-					>Exclude participants who already attended this experiment from signup</span
-				>
+				<span class="text-sm text-gray-700 dark:text-gray-300">
+					Exclude participants who already attended this experiment from signup
+				</span>
 			</label>
 			<div class="sm:col-span-2">
 				<button type="submit" class={btnPrimary}>Create</button>
@@ -154,13 +154,15 @@
 							{#if exp.isPublished}
 								<span
 									class="rounded-full bg-green-100 px-2 py-0.5 text-xs text-green-800 dark:bg-green-900/40 dark:text-green-300"
-									>Published</span
 								>
+									Published
+								</span>
 							{:else}
 								<span
 									class="rounded-full bg-gray-100 px-2 py-0.5 text-xs text-gray-600 dark:bg-gray-800 dark:text-gray-400"
-									>Draft</span
 								>
+									Draft
+								</span>
 							{/if}
 						</div>
 					</a>

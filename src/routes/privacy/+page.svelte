@@ -33,8 +33,9 @@
 							<a
 								href="mailto:{data.controllerEmail}"
 								class="underline hover:text-gray-900 dark:hover:text-gray-100"
-								>{data.controllerEmail}</a
 							>
+								{data.controllerEmail}
+							</a>
 						{/if}
 					</p>
 					<p class="mt-2">
@@ -146,8 +147,9 @@
 						at <a
 							href="mailto:{data.controllerEmail}"
 							class="underline hover:text-gray-900 dark:hover:text-gray-100"
-							>{data.controllerEmail}</a
 						>
+							{data.controllerEmail}
+						</a>
 					{:else}
 						using the contact details provided in the experiment sign-up form
 					{/if}. We will respond within 30 days.
@@ -219,14 +221,18 @@
 				class="underline"
 				href="https://github.com/NexusDynamic/group-booking-tool/blob/main/LICENSE"
 				target="_blank"
-				rel="noopener noreferrer">MIT License</a
-			>.
+				rel="noopener noreferrer"
+			>
+				MIT License
+			</a>.
 			<a
 				class="underline"
 				href="https://github.com/NexusDynamic/group-booking-tool"
 				target="_blank"
-				rel="noopener noreferrer">Source code</a
-			>.
+				rel="noopener noreferrer"
+			>
+				Source code
+			</a>.
 		</p>
 	</footer>
 </div>

@@ -32,9 +32,9 @@
 	{:else}
 		<form method="post" action="?/submit" use:enhance class="mt-6 space-y-6">
 			<fieldset>
-				<legend class="text-sm font-medium text-gray-700 dark:text-gray-300"
-					>Candidate sessions</legend
-				>
+				<legend class="text-sm font-medium text-gray-700 dark:text-gray-300">
+					Candidate sessions
+				</legend>
 				<div class="mt-2 space-y-2">
 					{#each data.sessions as s (s.id)}
 						<label
@@ -90,8 +90,9 @@
 			<button
 				type="submit"
 				class="w-full rounded-md bg-gray-900 px-4 py-2.5 text-sm font-medium text-white hover:bg-gray-800 dark:bg-white dark:text-gray-900 dark:hover:bg-gray-100"
-				>Submit candidates</button
 			>
+				Submit candidates
+			</button>
 		</form>
 	{/if}
 </article>

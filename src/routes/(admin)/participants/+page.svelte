@@ -20,8 +20,9 @@
 		<button
 			type="submit"
 			class="rounded-md border border-gray-300 px-3 py-1.5 text-sm hover:bg-gray-50 dark:border-gray-600 dark:hover:bg-gray-800"
-			>Run anonymisation job</button
 		>
+			Run anonymisation job
+		</button>
 	</form>
 </div>
 
@@ -72,9 +73,9 @@
 			<tbody class="divide-y divide-gray-100 dark:divide-gray-800">
 				{#each data.participants as p (p.id)}
 					<tr class="hover:bg-gray-50 dark:hover:bg-gray-800">
-						<td class="px-4 py-2 font-medium text-gray-900 dark:text-gray-100"
-							>{p.displayName ?? '—'}</td
-						>
+						<td class="px-4 py-2 font-medium text-gray-900 dark:text-gray-100">
+							{p.displayName ?? '—'}
+						</td>
 						<td class="px-4 py-2 font-mono text-xs text-gray-700 dark:text-gray-300">{p.email}</td>
 						<td class="px-4 py-2 text-gray-700 dark:text-gray-300">{p.confirmedCount}</td>
 						<td class="px-4 py-2 text-green-700 dark:text-green-400">{p.attendedCount}</td>
@@ -85,13 +86,15 @@
 							{#if p.anonymisedAt}
 								<span
 									class="inline-flex items-center rounded-full bg-gray-100 px-2 py-0.5 text-xs text-gray-600 dark:bg-gray-800 dark:text-gray-400"
-									>Anonymised</span
 								>
+									Anonymised
+								</span>
 							{:else}
 								<span
 									class="inline-flex items-center rounded-full bg-green-100 px-2 py-0.5 text-xs text-green-700 dark:bg-green-900/30 dark:text-green-400"
-									>Active</span
 								>
+									Active
+								</span>
 							{/if}
 						</td>
 						<td class="px-4 py-2">
@@ -105,8 +108,9 @@
 												e.preventDefault();
 										}}
 										class="text-xs text-red-600 hover:text-red-800 dark:text-red-400 dark:hover:text-red-300"
-										>Anonymise</button
 									>
+										Anonymise
+									</button>
 								</form>
 							{/if}
 						</td>

@@ -58,8 +58,9 @@
 					type="button"
 					onclick={copyUrl}
 					class="rounded-md border border-amber-300 bg-white px-3 py-2 text-sm hover:bg-amber-100 dark:border-amber-700 dark:bg-gray-800 dark:text-gray-200 dark:hover:bg-gray-700"
-					>{copied ? 'Copied' : 'Copy'}</button
 				>
+					{copied ? 'Copied' : 'Copy'}
+				</button>
 			</div>
 		</section>
 

@@ -42,8 +42,9 @@
 <ExperimentNav />
 
 {#if form?.assigned}
-	<Alert variant="success">Assigned to {form.created} session{form.created === 1 ? '' : 's'}.</Alert
-	>
+	<Alert variant="success">
+		Assigned to {form.created} session{form.created === 1 ? '' : 's'}.
+	</Alert>
 {/if}
 {#if form?.declined}
 	<Alert variant="success">Preference declined.</Alert>
@@ -61,8 +62,9 @@
 						<span class="font-medium">{p.snapshotName}</span>
 						<span
 							class={`inline-block rounded px-2 py-0.5 text-xs font-medium ${statusBadge(p.status)}`}
-							>{p.status}</span
 						>
+							{p.status}
+						</span>
 						<span class="text-xs text-gray-500 dark:text-gray-400">{p.kind}</span>
 					</div>
 					<p class="font-mono text-xs text-gray-500 dark:text-gray-400">{p.snapshotEmail}</p>
@@ -98,17 +100,18 @@
 							<label class="flex items-center gap-2 text-sm">
 								<input type="checkbox" name="sessionIds" value={m.id} class="h-4 w-4" />
 								<span>{m.startsAtLabel}</span>
-								<span class="font-mono text-xs text-gray-400 dark:text-gray-500"
-									>cap {m.capacity}</span
-								>
+								<span class="font-mono text-xs text-gray-400 dark:text-gray-500">
+									cap {m.capacity}
+								</span>
 							</label>
 						{/each}
 						<div class="mt-3 flex gap-2">
 							<button
 								type="submit"
 								class="rounded-md bg-gray-900 px-3 py-1.5 text-sm font-medium text-white hover:bg-gray-800 dark:bg-white dark:text-gray-900 dark:hover:bg-gray-100"
-								>Assign selected</button
 							>
+								Assign selected
+							</button>
 						</div>
 					</form>
 				{/if}

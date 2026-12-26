@@ -61,9 +61,9 @@
 				value={publicUrl(exp.publicIcsToken)}
 				class="flex-1 rounded-md border border-gray-300 bg-gray-50 px-3 py-2 font-mono text-xs dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100"
 			/>
-			<button type="button" onclick={() => copy('public')} class={btnSecondary}
-				>{copied === 'public' ? 'Copied' : 'Copy'}</button
-			>
+			<button type="button" onclick={() => copy('public')} class={btnSecondary}>
+				{copied === 'public' ? 'Copied' : 'Copy'}
+			</button>
 		</div>
 		<form method="post" action="?/rotatePublic" use:enhance class="mt-3">
 			<button
@@ -72,8 +72,10 @@
 				onclick={(e) => {
 					if (!confirm('Rotate the public feed URL? Existing subscribers will break.'))
 						e.preventDefault();
-				}}>Rotate token</button
+				}}
 			>
+				Rotate token
+			</button>
 		</form>
 	</Card>
 
@@ -88,9 +90,9 @@
 				value={researcherUrl(exp.researcherIcsToken)}
 				class="flex-1 rounded-md border border-gray-300 bg-gray-50 px-3 py-2 font-mono text-xs dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100"
 			/>
-			<button type="button" onclick={() => copy('researcher')} class={btnSecondary}
-				>{copied === 'researcher' ? 'Copied' : 'Copy'}</button
-			>
+			<button type="button" onclick={() => copy('researcher')} class={btnSecondary}>
+				{copied === 'researcher' ? 'Copied' : 'Copy'}
+			</button>
 		</div>
 		<form method="post" action="?/rotateResearcher" use:enhance class="mt-3">
 			<button
@@ -99,8 +101,10 @@
 				onclick={(e) => {
 					if (!confirm('Rotate the researcher feed URL? You will need to re-subscribe.'))
 						e.preventDefault();
-				}}>Rotate token</button
+				}}
 			>
+				Rotate token
+			</button>
 		</form>
 	</Card>
 </section>

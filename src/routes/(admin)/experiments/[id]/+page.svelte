@@ -27,15 +27,17 @@
 			<form method="post" action="?/unpublish" use:enhance>
 				<button
 					class="rounded-md border border-gray-300 px-3 py-1.5 text-sm hover:bg-gray-50 dark:border-gray-600 dark:hover:bg-gray-800"
-					>Unpublish</button
 				>
+					Unpublish
+				</button>
 			</form>
 		{:else}
 			<form method="post" action="?/publish" use:enhance>
 				<button
 					class="rounded-md bg-green-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-green-700"
-					>Publish</button
 				>
+					Publish
+				</button>
 			</form>
 		{/if}
 	</div>
@@ -145,9 +147,9 @@
 				: exp.excludePriorAttendees}
 			class="h-4 w-4"
 		/>
-		<span class="text-sm text-gray-700 dark:text-gray-300"
-			>Exclude participants who already attended this experiment from signup</span
-		>
+		<span class="text-sm text-gray-700 dark:text-gray-300">
+			Exclude participants who already attended this experiment from signup
+		</span>
 	</label>
 
 	<div class="border-t border-gray-200 pt-4 sm:col-span-2 dark:border-gray-700">

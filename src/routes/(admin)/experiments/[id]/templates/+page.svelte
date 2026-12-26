@@ -42,9 +42,9 @@
 	<Alert variant="success">Template created.</Alert>
 {/if}
 {#if form?.generated}
-	<Alert variant="success"
-		>Generated {form.inserted} new session{form.inserted === 1 ? '' : 's'}.</Alert
-	>
+	<Alert variant="success">
+		Generated {form.inserted} new session{form.inserted === 1 ? '' : 's'}.
+	</Alert>
 {/if}
 {#if form?.regenerated}
 	<Alert variant="success">Regenerated: {form.deleted} removed, {form.inserted} inserted.</Alert>
@@ -76,8 +76,9 @@
 						<input type="hidden" name="id" value={t.id} />
 						<button
 							class="rounded-md bg-gray-900 px-3 py-1.5 text-sm font-medium text-white hover:bg-gray-800 dark:bg-white dark:text-gray-900 dark:hover:bg-gray-100"
-							>Generate</button
 						>
+							Generate
+						</button>
 					</form>
 					<form
 						method="post"
@@ -107,8 +108,9 @@
 						<input type="hidden" name="id" value={t.id} />
 						<button
 							class="rounded-md border border-red-300 bg-white px-3 py-1.5 text-sm text-red-700 hover:bg-red-50 dark:border-red-700 dark:bg-gray-800 dark:text-red-400 dark:hover:bg-red-900/30"
-							>Delete</button
 						>
+							Delete
+						</button>
 					</form>
 				</div>
 			</div>

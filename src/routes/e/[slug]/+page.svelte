@@ -76,9 +76,9 @@
 						class="flex items-center justify-between rounded-md border border-gray-200 bg-white px-3 py-2 dark:border-gray-700 dark:bg-gray-900"
 					>
 						<span>{s.startsAtLabel}</span>
-						<span class="font-mono text-xs text-gray-500 dark:text-gray-400"
-							>{s.confirmedCount}/{s.capacity}</span
-						>
+						<span class="font-mono text-xs text-gray-500 dark:text-gray-400">
+							{s.confirmedCount}/{s.capacity}
+						</span>
 					</li>
 				{/each}
 			</ul>

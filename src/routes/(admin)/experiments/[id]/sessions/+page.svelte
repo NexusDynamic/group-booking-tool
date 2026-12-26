@@ -48,21 +48,24 @@
 			<a
 				href={resolve(`experiments/${exp.id}/sessions?all=1`)}
 				class="text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-100"
-				>Show all</a
 			>
+				Show all
+			</a>
 		{:else}
 			<a
 				href={resolve(`experiments/${exp.id}/sessions`)}
 				class="text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-100"
-				>Upcoming only</a
 			>
+				Upcoming only
+			</a>
 		{/if}
 		<button
 			type="button"
 			onclick={() => (showNewForm = !showNewForm)}
 			class="rounded-md bg-gray-900 px-3 py-1.5 font-medium text-white hover:bg-gray-800 dark:bg-white dark:text-gray-900 dark:hover:bg-gray-100"
-			>{showNewForm ? 'Cancel' : 'Add one-off'}</button
 		>
+			{showNewForm ? 'Cancel' : 'Add one-off'}
+		</button>
 	</div>
 </div>
 
@@ -159,16 +162,18 @@
 						<a
 							href={resolve(`experiments/${exp.id}/sessions/${s.id}`)}
 							class="font-medium text-gray-900 hover:underline dark:text-gray-100"
-							>{s.startsAtLabel}</a
 						>
+							{s.startsAtLabel}
+						</a>
 						<div class="text-xs text-gray-500 dark:text-gray-400">until {s.endsAtLabel}</div>
 					</td>
 					<td class="px-4 py-3 font-mono">{s.confirmedCount}/{s.capacity}</td>
 					<td class="px-4 py-3">
 						<span
 							class={`inline-block rounded px-2 py-0.5 text-xs font-medium ${badgeClass(label)}`}
-							>{label}</span
 						>
+							{label}
+						</span>
 					</td>
 					<td class="px-4 py-3 text-xs text-gray-500 dark:text-gray-400">
 						{s.sourceTemplateId ? 'template' : 'one-off'}
@@ -179,8 +184,9 @@
 								<input type="hidden" name="id" value={s.id} />
 								<button
 									class="text-xs text-amber-700 hover:text-amber-900 dark:text-amber-400 dark:hover:text-amber-300"
-									>Cancel</button
 								>
+									Cancel
+								</button>
 							</form>
 						{/if}
 						{#if s.confirmedCount === 0}
@@ -196,8 +202,9 @@
 								<input type="hidden" name="id" value={s.id} />
 								<button
 									class="text-xs text-red-600 hover:text-red-800 dark:text-red-400 dark:hover:text-red-300"
-									>Delete</button
 								>
+									Delete
+								</button>
 							</form>
 						{/if}
 					</td>

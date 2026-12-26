@@ -21,14 +21,18 @@
 			class="underline"
 			href="https://github.com/NexusDynamic/group-booking-tool/blob/main/LICENSE"
 			target="_blank"
-			rel="noopener noreferrer">MIT License</a
-		>.
+			rel="noopener noreferrer"
+		>
+			MIT License
+		</a>.
 		<a
 			class="underline"
 			href="https://github.com/NexusDynamic/group-booking-tool"
 			target="_blank"
-			rel="noopener noreferrer">Source code</a
-		>.
+			rel="noopener noreferrer"
+		>
+			Source code
+		</a>.
 		{#if showPrivacyLink}
 			<a class="underline" href={resolve('privacy')}>Privacy Policy</a>
 			.
